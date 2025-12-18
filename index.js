@@ -36,3 +36,5 @@ app.use("/api/v1/post", postRouter);
 app.listen(PORT, () => {
   console.log("Server is running on http://localhost:" + PORT);
 });
+
+exports 

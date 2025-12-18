@@ -1,10 +1,10 @@
 const express = require("express");
 const router = express.Router();
 const postController = require("../controllers/post.controller");
-
+const authJwt = require("../Middleware/authCT.middleware.js");
 // Create
 // POST http://localhost:5000/api/v1/post/
-router.post("/", postController.createPost);
+router.post("/", [authJwt.verifyToken], postController.createPost);
 
 // Get all
 // GET http://localhost:5000/api/v1/post/
@@ -16,15 +16,14 @@ router.get("/:id", postController.getById);
 
 // Get post by AuthorId
 // GET http://localhost:5000/api/v1/post/author/1
-router.get("/author/:id", postController.getByAuthorId);    
+router.get("/author/:id", postController.getByAuthorId);
 
-// // Upadate
-// // http://localhost:5000/api/v1/post/author/4
-// router.put("/author/:id", postController.getByAuthorId);
+// Update
+// http://localhost:5000/api/v1/post/update
+router.put("/update/:id", [authJwt.verifyToken], postController.upDatePost);
 
-// // delete
-// // http://localhost:5000/api/v1/post/author/4
-// router.delete("/author/:id", postController.getByAuthorId);
-
+// delete
+// http://localhost:5000/api/v1/post/delete
+router.delete("/delete/:id", [authJwt.verifyToken], postController.deletePost);
 
 module.exports = router;
